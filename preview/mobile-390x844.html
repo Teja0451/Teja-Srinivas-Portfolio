@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teja Srinivas Saragadam — Hero Mobile (390 × 844)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 390px;
+      height: 844px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #F6F4EE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* 390 × 844 Mobile Canvas Substrate */
+    .mobile-canvas {
+      width: 390px;
+      height: 844px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: #F6F4EE;
+      overflow: hidden;
+      /* Architectural Drafting Grid */
+      background-image: 
+        linear-gradient(to right, rgba(12, 12, 12, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 12, 12, 0.04) 1px, transparent 1px),
+        linear-gradient(to right, rgba(12, 12, 12, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 12, 12, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+      background-position: -1px -1px;
+    }
+
+    /* Corner Technical Registration Crosshairs */
+    .crosshair {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      color: #8D8B84;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .ch-tl { top: 12px; left: 14px; }
+    .ch-tr { top: 12px; right: 14px; }
+    .ch-bl { bottom: 12px; left: 14px; }
+    .ch-br { bottom: 12px; right: 14px; }
+
+    /* Mobile Editorial Masthead */
+    .mobile-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 52px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(12, 12, 12, 0.12);
+      z-index: 40;
+      background: rgba(246, 244, 238, 0.94);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      background: #0C0C0C;
+      color: #F6F4EE;
+      padding: 2px 5px;
+      border-radius: 2px;
+    }
+
+    .header-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0C0C0C;
+    }
+
+    .header-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #E63946;
+      border: 1px solid rgba(230, 57, 70, 0.35);
+      padding: 3px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+      background: rgba(230, 57, 70, 0.04);
+    }
+
+    /* 20% Collage: Layered Manilla Docket Card Behind Avatar */
+    .mobile-collage-card {
+      position: absolute;
+      top: 72px;
+      left: 28px;
+      right: 28px;
+      height: 380px;
+      background-color: #EBE5D8;
+      border: 1px solid rgba(12, 12, 12, 0.14);
+      transform: rotate(-1.5deg);
+      border-radius: 2px;
+      box-shadow: 2px 8px 20px rgba(12, 12, 12, 0.06);
+      z-index: 5;
+    }
+
+    .mobile-washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(1deg);
+      width: 80px;
+      height: 20px;
+      background: rgba(232, 224, 208, 0.95);
+      border-left: 2px dashed rgba(12, 12, 12, 0.16);
+      border-right: 2px dashed rgba(12, 12, 12, 0.16);
+    }
+
+    .mobile-stamp-spec {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: #7D7A72;
+      letter-spacing: 0.1em;
+    }
+
+    /* Layer 2: The Real Avatar Asset */
+    .mobile-avatar-stage {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      height: 405px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .mobile-avatar-img {
+      height: 400px;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom;
+      display: block;
+      filter: drop-shadow(6px 12px 0px rgba(12, 12, 12, 0.14));
+    }
+
+    /* 70% Broadsheet: Mobile Typography Stack */
+    .mobile-content {
+      position: absolute;
+      bottom: 52px;
+      left: 20px;
+      right: 20px;
+      z-index: 30;
+    }
+
+    .mobile-headline {
+      margin-bottom: 14px;
+    }
+
+    .m-line-1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: #0C0C0C;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .m-line-2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 66px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 0.88;
+      color: #0C0C0C;
+      letter-spacing: -0.03em;
+      display: block;
+      margin-left: 10px;
+    }
+
+    .m-line-3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: #0C0C0C;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .m-line-3 .dot {
+      color: #E63946;
+    }
+
+    /* Vermilion Identity Badge */
+    .mobile-identity-slug {
+      background-color: #E63946;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 2px;
+      box-shadow: 4px 6px 0px #0C0C0C;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .m-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .m-role::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    /* Mobile Footer Ruler */
+    .mobile-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 42px;
+      padding: 0 18px;
+      border-top: 1px solid rgba(12, 12, 12, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #7A7870;
+      background: rgba(246, 244, 238, 0.94);
+      z-index: 40;
+    }
+
+    .m-scroll-cue {
+      color: #0C0C0C;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .m-scroll-cue span {
+      color: #E63946;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-canvas">
+    <!-- Corner Crosshairs -->
+    <span class="crosshair ch-tl">✛ 01</span>
+    <span class="crosshair ch-tr">✛ A</span>
+    <span class="crosshair ch-bl">✛ 24</span>
+    <span class="crosshair ch-br">✛ 26</span>
+
+    <!-- Mobile Masthead -->
+    <header class="mobile-header">
+      <div class="brand-id">
+        <span class="brand-index">01</span>
+        <span class="header-title">Teja S. Saragadam</span>
+      </div>
+      <span class="header-tag">FOLIO 2026</span>
+    </header>
+
+    <!-- 20% Collage: Layered Manilla Docket Card -->
+    <div class="mobile-collage-card">
+      <div class="mobile-washi-tape"></div>
+      <span class="mobile-stamp-spec">01 // HERO</span>
+    </div>
+
+    <!-- Layer 2: The Real Avatar Asset -->
+    <div class="mobile-avatar-stage">
+      <img src="../public/assets/avatars/avatar-hero.webp" alt="Teja Srinivas Saragadam" class="mobile-avatar-img">
+    </div>
+
+    <!-- 70% Broadsheet: Typography Stack -->
+    <div class="mobile-content">
+      <div class="mobile-headline">
+        <span class="m-line-1">I BUILD</span>
+        <span class="m-line-2">Things</span>
+        <span class="m-line-3">THAT THINK<span class="dot">.</span></span>
+      </div>
+
+      <!-- Identity Slug Overlay -->
+      <div class="mobile-identity-slug">
+        <div class="m-role">AI APP DEV | FULL-STACK BUILDER</div>
+      </div>
+    </div>
+
+    <!-- 10% Technical: Mobile Footer Ruler -->
+    <footer class="mobile-footer">
+      <span>EXHIBIT 01</span>
+      <div class="m-scroll-cue">
+        SCROLL TO EXPLORE <span>↓</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

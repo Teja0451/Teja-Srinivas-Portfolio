@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teja Srinivas Saragadam — Hero Desktop (1440 × 900)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1440px;
+      height: 900px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #F6F4EE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* 1440 × 900 Canvas Substrate */
+    .hero-canvas {
+      width: 1440px;
+      height: 900px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: #F6F4EE;
+      overflow: hidden;
+      /* Architectural Drafting Grid: 24px minor, 120px major subdivisions */
+      background-image: 
+        linear-gradient(to right, rgba(12, 12, 12, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 12, 12, 0.035) 1px, transparent 1px),
+        linear-gradient(to right, rgba(12, 12, 12, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 12, 12, 0.075) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+      background-position: -1px -1px;
+    }
+
+    /* Corner Technical Registration Crosshairs (10% Technical) */
+    .crosshair {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: #8D8B84;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .ch-tl { top: 14px; left: 24px; }
+    .ch-tr { top: 14px; right: 24px; }
+    .ch-bl { bottom: 14px; left: 24px; }
+    .ch-br { bottom: 14px; right: 24px; }
+
+    /* Top Masthead / Navigation */
+    .masthead {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      border-bottom: 1px solid rgba(12, 12, 12, 0.12);
+      z-index: 40;
+      background: rgba(246, 244, 238, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      background: #0C0C0C;
+      color: #F6F4EE;
+      padding: 3px 6px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0C0C0C;
+    }
+
+    .folio-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: #7A7870;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .folio-tag .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: #E63946;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0C0C0C;
+      text-decoration: none;
+    }
+
+    .nav-btn {
+      color: #E63946;
+      border: 1px solid #E63946;
+      padding: 6px 14px;
+      border-radius: 2px;
+      font-weight: 700;
+      background: rgba(230, 57, 70, 0.04);
+    }
+
+    /* 20% Collage: Layered Manilla Docket Card Behind Avatar */
+    .collage-backing-card {
+      position: absolute;
+      right: 170px;
+      bottom: 50px;
+      width: 440px;
+      height: 640px;
+      background-color: #EBE5D8;
+      border: 1px solid rgba(12, 12, 12, 0.14);
+      transform: rotate(-1.8deg);
+      box-shadow: 4px 10px 28px rgba(12, 12, 12, 0.08);
+      z-index: 5;
+    }
+
+    .washi-tab {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(1deg);
+      width: 100px;
+      height: 24px;
+      background: rgba(232, 224, 208, 0.95);
+      border-left: 2px dashed rgba(12, 12, 12, 0.16);
+      border-right: 2px dashed rgba(12, 12, 12, 0.16);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .card-meta-stamp {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #7D7A72;
+      letter-spacing: 0.1em;
+      line-height: 1.55;
+    }
+
+    /* 70% Broadsheet: Headline Typography */
+    .headline-wrap {
+      position: absolute;
+      top: 96px;
+      left: 48px;
+      width: 1344px;
+      pointer-events: none;
+    }
+
+    /* Layer 1: Behind Avatar (z-index: 10) */
+    .headline-back {
+      position: relative;
+      z-index: 10;
+    }
+
+    .text-line-1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 142px;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: #0C0C0C;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .text-line-2-wrapper {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .text-line-2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 186px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 0.86;
+      color: #0C0C0C;
+      letter-spacing: -0.03em;
+      display: inline-block;
+      margin-left: 28px;
+      transform: translateY(-12px);
+    }
+
+    .text-line-2-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 700;
+      color: #E63946;
+      letter-spacing: 0.14em;
+      vertical-align: super;
+      text-transform: uppercase;
+      border: 1px solid rgba(230, 57, 70, 0.4);
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: rgba(230, 57, 70, 0.05);
+    }
+
+    /* Layer 2: Real Cutout Avatar Asset (z-index: 20) */
+    .avatar-cutout-stage {
+      position: absolute;
+      right: 155px;
+      bottom: 46px;
+      height: 730px;
+      z-index: 20;
+      pointer-events: auto;
+    }
+
+    .avatar-hero-asset {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom;
+      display: block;
+      /* Zero blur / editorial paper plate drop-shadow */
+      filter: drop-shadow(10px 18px 0px rgba(12, 12, 12, 0.14));
+    }
+
+    /* Layer 3: Foreground Slicing Headline (z-index: 30) */
+    .headline-front {
+      position: absolute;
+      top: 485px;
+      left: 48px;
+      width: 1344px;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .text-line-3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 146px;
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: #0C0C0C;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .text-line-3 .vermilion-dot {
+      color: #E63946;
+    }
+
+    /* Overlapping Vermilion Identity Slug (Layer 3: z-index: 35) */
+    .identity-slug-box {
+      position: absolute;
+      top: 565px;
+      right: 535px;
+      background-color: #E63946;
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 2px;
+      box-shadow: 5px 8px 0px #0C0C0C;
+      z-index: 35;
+      pointer-events: auto;
+    }
+
+    .identity-role-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .identity-role-label::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    /* Editorial Lead Narrative Block */
+    .narrative-block {
+      position: absolute;
+      left: 48px;
+      top: 672px;
+      max-width: 440px;
+      z-index: 30;
+    }
+
+    .narrative-lead {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #E63946;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .narrative-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #383733;
+      font-weight: 500;
+    }
+
+    /* Bottom Technical Meta Ruler (10% Technical) */
+    .meta-ruler {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 46px;
+      padding: 0 48px;
+      border-top: 1px solid rgba(12, 12, 12, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #7A7870;
+      background: rgba(246, 244, 238, 0.94);
+      z-index: 40;
+    }
+
+    .ruler-spec-group {
+      display: flex;
+      gap: 28px;
+    }
+
+    .ruler-spec-item {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ruler-spec-item strong {
+      color: #0C0C0C;
+      font-weight: 600;
+    }
+
+    .scroll-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #0C0C0C;
+      letter-spacing: 0.1em;
+    }
+
+    .scroll-cta .cta-arrow {
+      color: #E63946;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-canvas">
+    <!-- 10% Technical: Corner Registration Crosshairs -->
+    <span class="crosshair ch-tl">✛ 001/A</span>
+    <span class="crosshair ch-tr">✛ SEC_01</span>
+    <span class="crosshair ch-bl">✛ GRID_24</span>
+    <span class="crosshair ch-br">✛ FOLIO_26</span>
+
+    <!-- Top Editorial Masthead -->
+    <header class="masthead">
+      <div class="brand-group">
+        <span class="brand-index">01</span>
+        <span class="brand-name">Teja Srinivas Saragadam</span>
+      </div>
+      <div class="folio-tag">
+        <span class="pulse-dot"></span>
+        FOLIO ED. 2026 // AUTONOMOUS INTERFACES
+      </div>
+      <nav class="nav-links">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#contact" class="nav-item nav-btn">Let's Talk ↗</a>
+      </nav>
+    </header>
+
+    <!-- 20% Collage: Layered Manilla Docket Card Behind Avatar -->
+    <div class="collage-backing-card">
+      <div class="washi-tab"></div>
+      <div class="card-meta-stamp">
+        // SPECIMEN: TSS-01-HERO<br>
+        // DISCIPLINE: AI SYSTEMS<br>
+        // ARCHITECTURE: FULL-STACK
+      </div>
+    </div>
+
+    <!-- 70% Broadsheet: Layer 1 Headline (Behind Avatar) -->
+    <div class="headline-wrap headline-back">
+      <span class="text-line-1">I BUILD</span>
+      <div class="text-line-2-wrapper">
+        <span class="text-line-2">Things</span>
+        <span class="text-line-2-tag">CHAPTER 01</span>
+      </div>
+    </div>
+
+    <!-- Layer 2: The Real Avatar Asset -->
+    <div class="avatar-cutout-stage">
+      <img src="../public/assets/avatars/avatar-hero.webp" alt="Teja Srinivas Saragadam" class="avatar-hero-asset">
+    </div>
+
+    <!-- Layer 3: Foreground Headline Slicing Over Character -->
+    <div class="headline-front">
+      <span class="text-line-3">THAT THINK<span class="vermilion-dot">.</span></span>
+    </div>
+
+    <!-- Layer 3: Vermilion Red Identity Badge (Physical Overlap) -->
+    <div class="identity-slug-box">
+      <div class="identity-role-label">AI Application Developer | Full-Stack Builder</div>
+    </div>
+
+    <!-- Editorial Lead Paragraph -->
+    <div class="narrative-block">
+      <div class="narrative-lead">Craft & Philosophy</div>
+      <p class="narrative-text">
+        Engineering software that doesn't merely display information, but actively reasons, adapts, and converses with precision.
+      </p>
+    </div>
+
+    <!-- 10% Technical: Bottom Metadata Ruler -->
+    <footer class="meta-ruler">
+      <div class="ruler-spec-group">
+        <span class="ruler-spec-item">EXHIBIT: <strong>01 // HERO SPREAD</strong></span>
+        <span class="ruler-spec-item">STACK: <strong>FULL-STACK AI & HIGH-CRAFT WEB</strong></span>
+      </div>
+      <div class="scroll-cta">
+        <span>SCROLL FOR ABOUT CHAPTER</span>
+        <span class="cta-arrow">↘</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
